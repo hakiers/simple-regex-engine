@@ -39,10 +39,12 @@ public:
     bool is_in_alpabet(const char&);
     bool is_start(const std::shared_ptr<State> &);
     bool is_final(const std::shared_ptr<State> &);
-    const std::unordered_set<std::shared_ptr<State>> get_states();
-    const std::unordered_set<std::shared_ptr<State>> get_starts_states(); 
-    const std::unordered_set<std::shared_ptr<State>> get_finals_states(); 
+    const starts_set get_starts_states(); 
+    const finals_set get_finals_states(); 
+    const states_set get_states();
 
+    static states_set epsilon_clousure(const states_set&);
+    
 
     friend class NFABuilder;
 };

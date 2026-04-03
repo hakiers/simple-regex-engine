@@ -12,17 +12,18 @@ bool RegexEngine::is_member(std::string_view word){
 
     nfa::states_set S[2];
 
-    S[0] = automa.get_starts_states();
+    S[0] = nfa::NFA::epsilon_clousure(automa.get_starts_states());
 
     for(auto &u : word){
 
         for(auto &v : S[0]){
-            auto &nbr_set = v->transition[u];
-            S[1].insert(nbr_set.begin(), nbr_set.end());
+            auto it = v->transition.find(u);
+            if(it == v->transition.end()) continue;
+            S[1].insert(it->second.begin(), it->second.end());
         }
 
-        S[0].clear();
-        swap(S[0], S[1]);
+        S[0] = nfa::NFA::epsilon_clousure(S[1]);
+        S[1].clear();
     }
 
     for(auto &u : S[0]){

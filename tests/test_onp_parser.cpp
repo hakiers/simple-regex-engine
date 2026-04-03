@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <variant>
+#include <string>
 #include "Engine/RegexEngine.hpp"
 
 
@@ -11,10 +12,13 @@ void test1(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "a*b.");
+    std::cout << "Test 1 passed!\n";
 }
 
 
@@ -24,10 +28,13 @@ void test2(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "a*b.c.");
+    std::cout << "Test 2 passed!\n";
 }
 
 void test3(){
@@ -36,10 +43,13 @@ void test3(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "ab.c.");
+    std::cout << "Test 3 passed!\n";
 }
 
 void test4(){
@@ -48,10 +58,13 @@ void test4(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "ab.c|");
+    std::cout << "Test 4 passed!\n";
 }
 
 void test5(){
@@ -60,10 +73,13 @@ void test5(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "ab.c.*");
+    std::cout << "Test 5 passed!\n";
 }
 
 void test6(){
@@ -72,10 +88,14 @@ void test6(){
 
     auto& vec = std::get<std::vector<regex::token::ONPToken>>(result);
 
-    for (const auto& token : vec) {
-        std::cout << token.value;
+    std::string normalized;
+    for (const auto& token : vec){
+       normalized.push_back(token.value);
     }
-    std::cout << "\n";
+
+    assert(normalized == "ab|c.*");
+
+    std::cout << "Test 6 passed!\n";
 }
 
 int main(){

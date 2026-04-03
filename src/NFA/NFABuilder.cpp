@@ -14,7 +14,7 @@ NFA NFABuilder::build(std::shared_ptr<ast::ASTNode> node){
     default:
         break;
     }
-    return std::move(NFA());
+    return NFA();
 }
 
 NFA NFABuilder::build(std::vector<token::ONPToken> tokens){
@@ -27,19 +27,19 @@ NFA NFABuilder::build(std::vector<token::ONPToken> tokens){
             break;
         }
         case types::Operator::STAR: {
-            auto a = S.top(); S.pop();
+            auto a = std::move(S.top()); S.pop();
             S.emplace(star(std::move(a)));
             break;
         }
         case types::Operator::CONCAT: {
-            auto a = S.top(); S.pop();
-            auto b = S.top(); S.pop();
-            S.emplace(concat(std::move(a), std::move(b)));
+            auto a = std::move(S.top()); S.pop();
+            auto b = std::move(S.top()); S.pop();
+            S.emplace(concat(std::move(b), std::move(a)));
             break;
         }
         case types::Operator::UNION: {
-            auto a = S.top(); S.pop();
-            auto b = S.top(); S.pop();
+            auto a = std::move(S.top()); S.pop();
+            auto b = std::move(S.top()); S.pop();
             S.emplace(unite(std::move(a), std::move(b)));
             break;
         }
@@ -48,9 +48,9 @@ NFA NFABuilder::build(std::vector<token::ONPToken> tokens){
         }
     }
 
-    auto a = std::move(S.top()); S.pop();
+    auto builded_nfa = std::move(S.top()); S.pop();
     
-    return std::move(a);
+    return builded_nfa;
 }
 
 NFA NFABuilder::make_one_transition_nfa(char value){
@@ -59,7 +59,7 @@ NFA NFABuilder::make_one_transition_nfa(char value){
 
     s_1->add_transition(value, s_2);
 
-    return std::move(NFA({s_1, s_2}, {value}, {s_1}, {s_2}));
+    return NFA({s_1, s_2}, {value}, {s_1}, {s_2});
 }
 
 states_set NFABuilder::union_states(states_set &&A, states_set &&B){
@@ -90,7 +90,7 @@ NFA NFABuilder::concat(NFA &&A, NFA &&B){
     result.starts = std::move(A.starts);
     result.finals = std::move(B.finals);
 
-    return std::move(result); 
+    return result; 
 }
 
 //  /-> NFA A \ 
@@ -104,6 +104,7 @@ NFA NFABuilder::unite(NFA &&A, NFA &&B){
 
     auto new_start = std::make_shared<State>();
     result.starts.insert(new_start);
+    result.states.insert(new_start);
     //attach "result" new_start state to A and B start states
     for(const auto &a_start : A.starts){
         new_start->add_transition(types::EPSILON, a_start);
@@ -114,6 +115,7 @@ NFA NFABuilder::unite(NFA &&A, NFA &&B){
     
     auto new_final = std::make_shared<State>();
     result.finals.insert(new_final);
+    result.states.insert(new_final);
     //atach A and B final states to "result" final state
     for(const auto &a_final : A.finals){
         a_final->add_transition(types::EPSILON, new_final);
@@ -122,7 +124,7 @@ NFA NFABuilder::unite(NFA &&A, NFA &&B){
         b_final->add_transition(types::EPSILON, new_final);
     }
 
-    return std::move(result);
+    return result;
 }
 
 
@@ -138,6 +140,7 @@ NFA NFABuilder::star(NFA &&A){
 
     auto new_start = std::make_shared<State>();
     result.starts.insert(new_start);
+    result.states.insert(new_start);
     //attach "result" new_start state to A start states
     for(const auto &a_start : A.starts){
         new_start->add_transition(types::EPSILON, a_start);
@@ -150,7 +153,7 @@ NFA NFABuilder::star(NFA &&A){
         a_final->add_transition(types::EPSILON, new_final);
     }
 
-    return std::move(result);
+    return result;
 }
 
 }
