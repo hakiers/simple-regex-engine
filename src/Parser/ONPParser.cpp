@@ -40,7 +40,8 @@ Type ONPParser::parse(std::string_view expression){
             then push the current operator onto the operators_stack 
             */
             while(operators_stack.size() && 
-                ParserUtils::priority(operators_stack.top()) >= ParserUtils::priority(u)
+                !ParserUtils::is_lparen(operators_stack.top()) &&
+                ParserUtils::priority(operators_stack.top()) <= ParserUtils::priority(u)
             ){
                 auto oper = operators_stack.top();
                 operators_stack.pop();

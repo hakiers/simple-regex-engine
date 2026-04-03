@@ -44,15 +44,15 @@ bool ParserUtils::is_operator(const char &c){
 unsigned int ParserUtils::priority(const char &c){
     switch (c)
     {
-    case unite: return 1;
-    case concat: return 2;
-    case star: return 3;
-    case lparam: return 4;
-    case rparam: return 4;
+    case lparam: return 1;
+    case rparam: return 1;
+    case star: return 2;
+    case concat: return 3;
+    case unite: return 4;
     default:
         break;
     }
-    return 0;
+    return 5;
 }
 
 

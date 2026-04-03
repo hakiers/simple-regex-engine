@@ -34,9 +34,11 @@ public:
                 break;
         }
 
+        auto normalized_expression = parser::ParserUtils::normalize(expression);
+
         automa = std::visit([](auto && value){
             return nfa::NFABuilder::build(value);
-        }, parser->parse(expression));
+        }, parser->parse(normalized_expression));
         
     }
 

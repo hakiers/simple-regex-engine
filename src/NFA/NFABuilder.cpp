@@ -48,7 +48,7 @@ NFA NFABuilder::build(std::vector<token::ONPToken> tokens){
         }
     }
 
-    auto a = S.top(); S.pop();
+    auto a = std::move(S.top()); S.pop();
     
     return std::move(a);
 }
